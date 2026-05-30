@@ -2,10 +2,6 @@ use sha2::{Digest, Sha256};
 use tauri::{command, Manager};
 use uuid::Uuid;
 
-const APP_KEY: &str = "78ab6bc4c8f5e1a5";
-const APP_SECRET: &str = "jYOJPLr0Mu9rCp77YAMWGYX1GirBe92w";
-const API_URL: &str = "https://openapi.youdao.com/api";
-
 /// 截断逻辑：q长度≤20直接返回；>20则取前10字符+长度+后10字符
 fn truncate(q: &str) -> String {
     let len = q.chars().count();
@@ -23,7 +19,7 @@ fn truncate(q: &str) -> String {
 }
 
 #[command]
-async fn translate(q: String) -> Result<String, String> {
+async fn translate(q: String, app_key: String, app_secret: String, api_url: String) -> Result<String, String> {
     let salt = Uuid::new_v4().to_string();
     let curtime = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -32,7 +28,7 @@ async fn translate(q: String) -> Result<String, String> {
         .to_string();
 
     let input = truncate(&q);
-    let sign_str = format!("{}{}{}{}{}", APP_KEY, input, salt, curtime, APP_SECRET);
+    let sign_str = format!("{}{}{}{}{}", app_key, input, salt, curtime, app_secret);
     let sign = format!("{:x}", Sha256::digest(sign_str.as_bytes()));
 
     let client = reqwest::Client::new();
@@ -40,7 +36,7 @@ async fn translate(q: String) -> Result<String, String> {
         ("q", q.as_str()),
         ("from", "zh-CHS"),
         ("to", "en"),
-        ("appKey", APP_KEY),
+        ("appKey", &app_key),
         ("salt", &salt),
         ("sign", &sign),
         ("signType", "v3"),
@@ -48,7 +44,7 @@ async fn translate(q: String) -> Result<String, String> {
     ];
 
     let resp = client
-        .post(API_URL)
+        .post(&api_url)
         .form(&params)
         .send()
         .await

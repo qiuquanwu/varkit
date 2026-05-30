@@ -1,9 +1,10 @@
-import { ref, computed } from "vue";
+import { ref, computed, type Ref } from "vue";
 import { invoke } from "@tauri-apps/api/core";
+import type { ApiSettings } from "@/composables/useApiSettings";
 
 export const MAX_CHARS = 50;
 
-export function useTranslate() {
+export function useTranslate(apiSettings: Ref<ApiSettings>) {
   const input = ref("");
   const result = ref("");
   const loading = ref(false);
@@ -20,7 +21,12 @@ export function useTranslate() {
     result.value = "";
 
     try {
-      result.value = await invoke("translate", { q: text });
+      result.value = await invoke("translate", {
+        q: text,
+        appKey: apiSettings.value.appKey,
+        appSecret: apiSettings.value.appSecret,
+        apiUrl: apiSettings.value.apiUrl,
+      });
     } catch (e: any) {
       error.value = typeof e === "string" ? e : e?.message ?? "未知错误";
     } finally {

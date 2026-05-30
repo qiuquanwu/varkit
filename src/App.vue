@@ -1,19 +1,28 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, onMounted } from "vue";
 import Button from "@/components/ui/button/Button.vue";
 import SettingsDialog from "@/components/SettingsDialog.vue";
+import ApiSettingsDialog from "@/components/ApiSettingsDialog.vue";
 import FormatCard from "@/components/FormatCard.vue";
 import { useTranslate, MAX_CHARS } from "@/composables/useTranslate";
 import { useFormats } from "@/composables/useFormats";
 import { useClipboard } from "@/composables/useClipboard";
 import { useHistory } from "@/composables/useHistory";
+import { useApiSettings } from "@/composables/useApiSettings";
 
-const { input, result, loading, error, charCount, doTranslate, clearAll } = useTranslate();
+const api = useApiSettings();
+const { input, result, loading, error, charCount, doTranslate, clearAll } = useTranslate(api.settings);
 const { allFormats, enabledIds, toggleFormat, extractWords } = useFormats();
 const { copyText, notifications } = useClipboard();
 const { items: history, add: addHistory, remove: removeHistory, clearAll: clearHistory } = useHistory();
 
 const showSettings = ref(false);
+const showApiSettings = ref(false);
+
+// 首次启动无配置时自动弹出
+onMounted(() => {
+  if (!api.isConfigured()) showApiSettings.value = true;
+});
 
 // ── 可见格式 ──
 const visibleFormats = computed(() => {
@@ -64,6 +73,10 @@ function copyAll() {
 
 function onCopyFormat(value: string, label: string) {
   copyText(value, label);
+}
+
+function onApiSave(s: typeof api.settings.value) {
+  api.settings.value = { ...s };
 }
 
 function restoreHistoryAndRefresh(item: { input: string; result: string }) {
@@ -165,17 +178,29 @@ function restoreHistoryAndRefresh(item: { input: string; result: string }) {
               输入中文词汇，一键生成多种命名格式
             </p>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            @click="showSettings = true"
-            class="mt-1"
-          >
-            <svg viewBox="0 0 1024 1024" class="size-4 mr-1.5" fill="currentColor">
-              <path d="M469.333333 60.693333a85.333333 85.333333 0 0 1 85.333334 0l326.826666 188.714667a85.333333 85.333333 0 0 1 42.666667 73.898667v377.386666a85.333333 85.333333 0 0 1-42.666667 73.898667L554.666667 963.306667a85.333333 85.333333 0 0 1-85.333334 0L142.506667 774.592a85.333333 85.333333 0 0 1-42.666667-73.898667v-377.386666a85.333333 85.333333 0 0 1 42.666667-73.898667z m42.666667 73.898667L185.173333 323.306667v377.386666L512 889.408l326.826667-188.714667v-377.386666L512 134.592zM512 341.333333a170.666667 170.666667 0 1 1 0 341.333334 170.666667 170.666667 0 0 1 0-341.333334z m0 85.333334a85.333333 85.333333 0 1 0 0 170.666666 85.333333 85.333333 0 0 0 0-170.666666z"/>
-            </svg>
-            格式设置
-          </Button>
+          <div class="flex items-center gap-2 mt-1">
+            <Button
+              variant="outline"
+              size="sm"
+              @click="showApiSettings = true"
+              :class="!api.isConfigured() ? 'border-amber-400/50 text-amber-600 dark:text-amber-400' : ''"
+            >
+              <svg viewBox="0 0 1024 1024" class="size-4 mr-1.5" fill="currentColor">
+                <path d="M512 128a85.333333 85.333333 0 0 1 85.333333 85.333333v85.333334h256a42.666667 42.666667 0 0 1 42.666667 42.666666v512a42.666667 42.666667 0 0 1-42.666667 42.666667H170.666667a42.666667 42.666667 0 0 1-42.666667-42.666667V341.333333a42.666667 42.666667 0 0 1 42.666667-42.666666h256v-85.333334a85.333333 85.333333 0 0 1 85.333333-85.333333z m-85.333333 256v298.666667h170.666666V384H426.666667z m256 0v298.666667h170.666666V384H682.666667z"/>
+              </svg>
+              密钥
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              @click="showSettings = true"
+            >
+              <svg viewBox="0 0 1024 1024" class="size-4 mr-1.5" fill="currentColor">
+                <path d="M469.333333 60.693333a85.333333 85.333333 0 0 1 85.333334 0l326.826666 188.714667a85.333333 85.333333 0 0 1 42.666667 73.898667v377.386666a85.333333 85.333333 0 0 1-42.666667 73.898667L554.666667 963.306667a85.333333 85.333333 0 0 1-85.333334 0L142.506667 774.592a85.333333 85.333333 0 0 1-42.666667-73.898667v-377.386666a85.333333 85.333333 0 0 1 42.666667-73.898667z m42.666667 73.898667L185.173333 323.306667v377.386666L512 889.408l326.826667-188.714667v-377.386666L512 134.592zM512 341.333333a170.666667 170.666667 0 1 1 0 341.333334 170.666667 170.666667 0 0 1 0-341.333334z m0 85.333334a85.333333 85.333333 0 1 0 0 170.666666 85.333333 85.333333 0 0 0 0-170.666666z"/>
+              </svg>
+              格式
+            </Button>
+          </div>
         </div>
 
         <!-- 设置弹窗 -->
@@ -186,6 +211,29 @@ function restoreHistoryAndRefresh(item: { input: string; result: string }) {
           @close="showSettings = false"
           @toggle="toggleFormat"
         />
+
+        <!-- API 设置弹窗 -->
+        <ApiSettingsDialog
+          :show="showApiSettings"
+          :settings="api.settings.value"
+          @close="showApiSettings = false"
+          @save="onApiSave"
+        />
+
+        <!-- API 未配置提示 -->
+        <div
+          v-if="!api.isConfigured()"
+          class="mb-4 rounded-xl border border-amber-400/30 bg-amber-50/50 dark:bg-amber-950/20 px-4 py-2.5 flex items-center gap-2 text-[13px] text-amber-700 dark:text-amber-400"
+        >
+          <span>⚠️</span>
+          <span class="flex-1">请先配置有道翻译 API 密钥</span>
+          <button
+            class="text-amber-600 dark:text-amber-400 underline cursor-pointer text-[12px] hover:text-amber-800 dark:hover:text-amber-300"
+            @click="showApiSettings = true"
+          >
+            去配置
+          </button>
+        </div>
 
         <!-- ═══ 输入卡片 ═══ -->
         <div class="rounded-2xl border border-border/60 bg-card/60 shadow-sm p-5 pb-4">
@@ -224,9 +272,10 @@ function restoreHistoryAndRefresh(item: { input: string; result: string }) {
                 清空
               </Button>
               <Button
-                :disabled="loading || !input.trim()"
+                :disabled="loading || !input.trim() || !api.isConfigured()"
                 @click="onTranslate"
                 size="sm"
+                :title="!api.isConfigured() ? '请先配置 API 密钥' : ''"
               >
                 {{ loading ? "翻译中..." : "翻译" }}
               </Button>
