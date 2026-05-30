@@ -45,7 +45,7 @@ const hoverClass = computed(() => bgColors[props.formatId] || "");
     title="点击复制"
   >
     <div class="flex items-center justify-between mb-1.5">
-      <span class="text-[11px] text-muted-foreground font-medium tracking-wide uppercase">{{ label }}</span>
+      <span class="text-[11px] text-muted-foreground font-medium">{{ label }}</span>
       <svg
         viewBox="0 0 1024 1024"
         class="size-3.5 shrink-0 text-muted-foreground/30 group-hover:text-muted-foreground/60 transition-colors"

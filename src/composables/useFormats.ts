@@ -9,12 +9,12 @@ export interface FormatDef {
 const ALL_FORMATS: FormatDef[] = [
   {
     id: "pascal",
-    label: "PascalCase",
+    label: "大驼峰 PascalCase",
     generate: (w) => w.map((x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join(""),
   },
   {
     id: "camel",
-    label: "camelCase",
+    label: "小驼峰 camelCase",
     generate: (w) => {
       const pascal = w.map((x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join("");
       return pascal.charAt(0).toLowerCase() + pascal.slice(1);
@@ -22,32 +22,32 @@ const ALL_FORMATS: FormatDef[] = [
   },
   {
     id: "snake",
-    label: "snake_case",
+    label: "下划线 snake_case",
     generate: (w) => w.map((x) => x.toLowerCase()).join("_"),
   },
   {
     id: "kebab",
-    label: "kebab-case",
+    label: "短横线 kebab-case",
     generate: (w) => w.map((x) => x.toLowerCase()).join("-"),
   },
   {
     id: "constant",
-    label: "CONSTANT_CASE",
+    label: "常量 CONSTANT_CASE",
     generate: (w) => w.map((x) => x.toUpperCase()).join("_"),
   },
   {
     id: "train",
-    label: "Train-Case",
+    label: "首字大写横线 Train-Case",
     generate: (w) => w.map((x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()).join("-"),
   },
   {
     id: "dot",
-    label: "dot.case",
+    label: "点分隔 dot.case",
     generate: (w) => w.map((x) => x.toLowerCase()).join("."),
   },
   {
     id: "array",
-    label: "['array']",
+    label: "数组 ['array']",
     generate: (w) => `[${w.map((x) => `'${x.toLowerCase()}'`).join(", ")}]`,
   },
 ];

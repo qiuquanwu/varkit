@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { Toaster } from "vue-sonner";
 import Button from "@/components/ui/button/Button.vue";
 import SettingsDialog from "@/components/SettingsDialog.vue";
 import FormatCard from "@/components/FormatCard.vue";
@@ -11,7 +10,7 @@ import { useHistory } from "@/composables/useHistory";
 
 const { input, result, loading, error, charCount, doTranslate, clearAll } = useTranslate();
 const { allFormats, enabledIds, toggleFormat, extractWords } = useFormats();
-const { copyText } = useClipboard();
+const { copyText, notifications } = useClipboard();
 const { items: history, add: addHistory, remove: removeHistory, clearAll: clearHistory } = useHistory();
 
 const showSettings = ref(false);
@@ -75,7 +74,20 @@ function restoreHistoryAndRefresh(item: { input: string; result: string }) {
 </script>
 
 <template>
-  <Toaster position="top-center" richColors :duration="1500" />
+  <!-- 通知提示 -->
+  <TransitionGroup
+    tag="div"
+    name="notify"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col items-center gap-2 pointer-events-none"
+  >
+    <div
+      v-for="n in notifications"
+      :key="n.id"
+      class="rounded-lg bg-foreground px-4 py-2 text-sm text-background shadow-lg pointer-events-auto"
+    >
+      {{ n.message }}
+    </div>
+  </TransitionGroup>
 
   <div class="flex min-h-screen bg-gradient-to-br from-background via-background to-accent/5">
     <!-- ═══ 左侧历史栏 ═══ -->
@@ -293,5 +305,21 @@ function restoreHistoryAndRefresh(item: { input: string; result: string }) {
 .result-enter-from {
   opacity: 0;
   transform: translateY(12px);
+}
+
+/* 通知提示动画 */
+.notify-enter-active {
+  transition: all 0.25s ease;
+}
+.notify-leave-active {
+  transition: all 0.2s ease;
+}
+.notify-enter-from {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.95);
+}
+.notify-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.95);
 }
 </style>

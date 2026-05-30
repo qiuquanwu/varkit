@@ -1,5 +1,5 @@
 use sha2::{Digest, Sha256};
-use tauri::command;
+use tauri::{command, Manager};
 use uuid::Uuid;
 
 const APP_KEY: &str = "78ab6bc4c8f5e1a5";
@@ -80,6 +80,18 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(tauri::generate_handler![translate])
+        .setup(|app| {
+            if let Some(window) = app.get_webview_window("main") {
+                if let Ok(Some(monitor)) = window.primary_monitor() {
+                    let size = monitor.size();
+                    let scale = monitor.scale_factor();
+                    let w = size.width as f64 / scale / 2.0;
+                    let h = size.height as f64 / scale / 2.0;
+                    let _ = window.set_size(tauri::Size::Logical((w, h).into()));
+                }
+            }
+            Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

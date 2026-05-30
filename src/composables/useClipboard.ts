@@ -1,7 +1,16 @@
-import { toast } from "vue-sonner";
+import { ref } from "vue";
+
+interface Notification {
+  id: number;
+  message: string;
+}
+
+let nextId = 0;
+const notifications = ref<Notification[]>([]);
 
 export function useClipboard() {
   async function copyText(text: string, label?: string) {
+    // 执行复制
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -14,8 +23,15 @@ export function useClipboard() {
       document.execCommand("copy");
       document.body.removeChild(ta);
     }
-    toast.success(label ? `已复制 ${label}` : "已复制到剪贴板");
+
+    // 显示通知
+    const msg = label ? `已复制 ${label}` : "已复制到剪贴板";
+    const id = ++nextId;
+    notifications.value = [...notifications.value, { id, message: msg }];
+    setTimeout(() => {
+      notifications.value = notifications.value.filter((n) => n.id !== id);
+    }, 1500);
   }
 
-  return { copyText };
+  return { copyText, notifications };
 }
