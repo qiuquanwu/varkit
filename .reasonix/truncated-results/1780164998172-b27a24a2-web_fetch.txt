@@ -1,0 +1,329 @@
+Button - shadcn&#x2F;vue
+https://www.shadcn-vue.com/docs/components/button
+
+<!DOCTYPE html>Button - shadcn/vue
+
+Toggle Menu
+Menu shadcn/vue
+
+Search documentation...Search...
+
+10.0k
+
+Toggle layout
+
+Toggle theme
+
+Create Project 
+
+New 
+
+Sections 
+
+Introduction
+
+Components
+
+Installation
+
+Theming
+
+CLI
+
+RTL
+
+Skills
+
+MCP Server
+
+Forms
+
+Changelog
+
+Components
+
+Accordion 
+
+Alert 
+
+Alert Dialog 
+
+Aspect Ratio 
+
+Avatar 
+
+Badge 
+
+Breadcrumb 
+
+Button 
+
+Button Group 
+
+Calendar 
+
+Card 
+
+Carousel 
+
+Chart 
+
+Checkbox 
+
+Collapsible 
+
+Combobox 
+
+Command 
+
+Context Menu 
+
+Data Table 
+
+Date Picker 
+
+Dialog 
+
+Drawer 
+
+Dropdown Menu 
+
+Empty 
+
+Field 
+
+Form 
+
+Hover Card 
+
+Input 
+
+Input Group 
+
+Input OTP 
+
+Item 
+
+Kbd 
+
+Label 
+
+Menubar 
+
+Native Select 
+
+Navigation Menu 
+
+Number Field 
+
+Pagination 
+
+Pin Input 
+
+Popover 
+
+Progress 
+
+Radio Group 
+
+Range Calendar 
+
+Resizable 
+
+Scroll Area 
+
+Select 
+
+Separator 
+
+Sheet 
+
+Sidebar 
+
+Skeleton 
+
+Slider 
+
+Sonner 
+
+Spinner 
+
+Stepper 
+
+Switch 
+
+Table 
+
+Tabs 
+
+Tags Input 
+
+Textarea 
+
+Toast 
+
+Toggle 
+
+Toggle Group 
+
+Tooltip 
+
+Typography 
+
+Forms
+
+VeeValidate 
+
+TanStack Form 
+
+Registry
+
+Registry 
+
+Examples 
+
+FAQ 
+
+Getting Started 
+
+registry-item.json 
+
+registry.json 
+
+Get Started
+
+Installation 
+
+components.json 
+
+Theming 
+
+Dark Mode 
+
+CLI 
+
+JavaScript 
+
+Figma 
+
+Legacy Docs 
+
+Skills 
+
+Button
+
+Copy Page 
+
+PreviousNext
+
+Displays a button or a component that looks like a button.
+
+Button 
+
+<!--[--><!--[--><!--[--><!--[--><!--[--><button data-slot="copy-button" data-variant="ghost" data-size="icon" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100" data-state="closed" data-grace-area-trigger><!--[--><span class="sr-only">Copy</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg><!--]--></button><!--v-if--><!--]--><!--]--><!--]--><!--]--><!--]--><code data-line-numbers data-line-numbers-max-digits="2"><span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"><</span><span style="color:#116329;--shiki-dark:#85E89D">script</span><span style="color:#0550AE;--shiki-dark:#B392F0"> setup</span><span style="color:#0550AE;--shiki-dark:#B392F0"> lang</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"ts"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#CF222E;--shiki-dark:#F97583">import</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> { ArrowUpIcon } </span><span style="color:#CF222E;--shiki-dark:#F97583">from</span><span style="color:#0A3069;--shiki-dark:#9ECBFF"> '@lucide/vue'</span></span>
+<span data-line=""><span style="color:#CF222E;--shiki-dark:#F97583">import</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> { Button } </span><span style="color:#CF222E;--shiki-dark:#F97583">from</span><span style="color:#0A3069;--shiki-dark:#9ECBFF"> '@/components/ui/button'</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"></</span><span style="color:#116329;--shiki-dark:#85E89D">script</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"><</span><span style="color:#116329;--shiki-dark:#85E89D">template</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#0550AE;--shiki-dark:#B392F0"> class</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"flex flex-wrap items-center gap-2 md:flex-row"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> Button</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> size</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"icon"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> aria-label</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"Submit"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">ArrowUpIcon</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> /></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"></</span><span style="color:#116329;--shiki-dark:#85E89D">template</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span></code>
+
+View Code 
+
+Watch a Vue School video about buttons, variants, and the as-child prop in shadcn-vue.
+
+Installation
+
+CLI
+
+Manual
+
+<div class="overflow-x-auto"><div dir="ltr" data-orientation="horizontal" data-slot="tabs" class="flex flex-col gap-0"><!--[--><!--[--><div class="border-border/50 flex items-center gap-2 border-b px-3 py-1"><div class="bg-foreground flex size-4 items-center justify-center rounded-[1px] opacity-70"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal-icon lucide-terminal text-code size-3"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></div><div data-slot="tabs-list" class="text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-none bg-transparent p-0" tabindex="-1" data-orientation="horizontal" dir="ltr" style="outline:none;" role="tablist" aria-orientation="horizontal"><!--[--><!--[--><!--[--><button data-slot="tabs-trigger" class="dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[state=active]:bg-accent data-[state=active]:border-input h-7 border border-transparent pt-0.5 data-[state=active]:shadow-none" data-reka-collection-item tabindex="-1" data-orientation="horizontal" data-active id="reka-tabs-v-0-1-0-0-3-1-0-0-0-trigger-pnpm" role="tab" type="button" aria-selected="true" data-state="active"><!--[--><!--[-->pnpm<!--]--><!--]--></button><button data-slot="tabs-trigger" class="dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[state=active]:bg-accent data-[state=active]:border-input h-7 border border-transparent pt-0.5 data-[state=active]:shadow-none" data-reka-collection-item tabindex="-1" data-orientation="horizontal" id="reka-tabs-v-0-1-0-0-3-1-0-0-0-trigger-npm" role="tab" type="button" aria-selected="false" data-state="inactive"><!--[--><!--[-->npm<!--]--><!--]--></button><button data-slot="tabs-trigger" class="dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[state=active]:bg-accent data-[state=active]:border-input h-7 border border-transparent pt-0.5 data-[state=active]:shadow-none" data-reka-collection-item tabindex="-1" data-orientation="horizontal" id="reka-tabs-v-0-1-0-0-3-1-0-0-0-trigger-yarn" role="tab" type="button" aria-selected="false" data-state="inactive"><!--[--><!--[-->yarn<!--]--><!--]--></button><button data-slot="tabs-trigger" class="dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30 text-foreground dark:text-muted-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[state=active]:bg-accent data-[state=active]:border-input h-7 border border-transparent pt-0.5 data-[state=active]:shadow-none" data-reka-collection-item tabindex="-1" data-orientation="horizontal" id="reka-tabs-v-0-1-0-0-3-1-0-0-0-trigger-bun" role="tab" type="button" aria-selected="false" data-state="inactive"><!--[--><!--[-->bun<!--]--><!--]--></button><!--]--><!--]--><!--]--></div></div><div class="no-scrollbar overflow-x-auto"><!--[--><div id="reka-tabs-v-0-1-0-0-3-1-0-0-0-content-pnpm" role="tabpanel" data-state="active" data-orientation="horizontal" aria-labelledby="reka-tabs-v-0-1-0-0-3-1-0-0-0-trigger-pnpm" tabindex="0" style="animation-duration:0s;" data-slot="tabs-content" class="flex-1 outline-none mt-0 px-4 py-3.5"><!--[--><!--[--><pre class="language-bash shiki shiki-themes github-light-default github-dark"><code class="relative font-mono text-sm leading-none"><span class="line"><span>pnpm dlx shadcn-vue@latest add button
+</span></span></code>
+
+Copy
+
+Usage
+<!--[--><!--[--><!--[--><!--[--><!--[--><button data-slot="copy-button" data-variant="ghost" data-size="icon" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100" data-state="closed" data-grace-area-trigger><!--[--><span class="sr-only">Copy</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg><!--]--></button><!--v-if--><!--]--><!--]--><!--]--><!--]--><!--]--><code data-line-numbers data-line-numbers-max-digits="2"><span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"><</span><span style="color:#116329;--shiki-dark:#85E89D">script</span><span style="color:#0550AE;--shiki-dark:#B392F0"> setup</span><span style="color:#0550AE;--shiki-dark:#B392F0"> lang</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"ts"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#CF222E;--shiki-dark:#F97583">import</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> { Button } </span><span style="color:#CF222E;--shiki-dark:#F97583">from</span><span style="color:#0A3069;--shiki-dark:#9ECBFF"> '@/components/ui/button'</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"></</span><span style="color:#116329;--shiki-dark:#85E89D">script</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"><</span><span style="color:#116329;--shiki-dark:#85E89D">template</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> Button</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"></</span><span style="color:#116329;--shiki-dark:#85E89D">template</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span></code>
+Cursor
+
+Tailwind v4 switched from cursor: pointer to cursor: default for the button component.
+
+If you want to keep the cursor: pointer behavior, add the following code to your CSS file:
+
+You can also enable this during project setup with npx shadcn-vue@latest init --pointer.
+tailwind.css<!--[--><!--[--><!--[--><!--[--><!--[--><button data-slot="copy-button" data-variant="ghost" data-size="icon" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100" data-state="closed" data-grace-area-trigger><!--[--><span class="sr-only">Copy</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg><!--]--></button><!--v-if--><!--]--><!--]--><!--]--><!--]--><!--]--><code data-line-numbers data-line-numbers-max-digits="2"><span data-line=""><span style="color:#CF222E;--shiki-dark:#F97583">@layer</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> base {</span></span>
+<span data-line=""><span style="color:#116329;--shiki-dark:#85E89D"> button</span><span style="color:#0550AE;--shiki-dark:#B392F0">:not</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">(</span><span style="color:#0550AE;--shiki-dark:#B392F0">:disabled</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">),</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> [</span><span style="color:#0550AE;--shiki-dark:#B392F0">role</span><span style="color:#CF222E;--shiki-dark:#F97583">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"button"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">]</span><span style="color:#0550AE;--shiki-dark:#B392F0">:not</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">(</span><span style="color:#0550AE;--shiki-dark:#B392F0">:disabled</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">) {</span></span>
+<span data-line=""><span style="color:#0550AE;--shiki-dark:#79B8FF"> cursor</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">: </span><span style="color:#0550AE;--shiki-dark:#79B8FF">pointer</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">;</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> }</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8">}</span></span></code>
+Examples
+
+Size
+
+Small 
+
+Default 
+
+Large 
+
+<!--[--><!--[--><!--[--><!--[--><!--[--><button data-slot="copy-button" data-variant="ghost" data-size="icon" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100" data-state="closed" data-grace-area-trigger><!--[--><span class="sr-only">Copy</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg><!--]--></button><!--v-if--><!--]--><!--]--><!--]--><!--]--><!--]--><code data-line-numbers data-line-numbers-max-digits="2"><span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"><</span><span style="color:#116329;--shiki-dark:#85E89D">script</span><span style="color:#0550AE;--shiki-dark:#B392F0"> setup</span><span style="color:#0550AE;--shiki-dark:#B392F0"> lang</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"ts"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#CF222E;--shiki-dark:#F97583">import</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> { ArrowUpRightIcon } </span><span style="color:#CF222E;--shiki-dark:#F97583">from</span><span style="color:#0A3069;--shiki-dark:#9ECBFF"> '@lucide/vue'</span></span>
+<span data-line=""><span style="color:#CF222E;--shiki-dark:#F97583">import</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> { Button } </span><span style="color:#CF222E;--shiki-dark:#F97583">from</span><span style="color:#0A3069;--shiki-dark:#9ECBFF"> '@/components/ui/button'</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"></</span><span style="color:#116329;--shiki-dark:#85E89D">script</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"><</span><span style="color:#116329;--shiki-dark:#85E89D">template</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#0550AE;--shiki-dark:#B392F0"> class</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"flex flex-col items-start gap-8 sm:flex-row"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#0550AE;--shiki-dark:#B392F0"> class</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"flex items-start gap-2"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> size</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"sm"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> Small</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> size</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"icon-sm"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> aria-label</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"Submit"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">ArrowUpRightIcon</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> /></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#0550AE;--shiki-dark:#B392F0"> class</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"flex items-start gap-2"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> Default</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> size</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"icon"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> aria-label</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"Submit"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">ArrowUpRightIcon</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> /></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#0550AE;--shiki-dark:#B392F0"> class</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"flex items-start gap-2"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> size</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"lg"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> Large</span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#0550AE;--shiki-dark:#B392F0"> size</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"icon-lg"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> aria-label</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"Submit"</span><span style="color:#0550AE;--shiki-dark:#B392F0"> variant</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">=</span><span style="color:#0A3069;--shiki-dark:#9ECBFF">"outline"</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> <</span><span style="color:#116329;--shiki-dark:#85E89D">ArrowUpRightIcon</span><span style="color:#1F2328;--shiki-dark:#E1E4E8"> /></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">Button</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"> </</span><span style="color:#116329;--shiki-dark:#85E89D">div</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span>
+<span data-line=""><span style="color:#1F2328;--shiki-dark:#E1E4E8"></</span><span style="color:#116329;--shiki-dark:#85E89D">template</span><span style="color:#1F2328;--shiki-dark:#E1E4E8">></span></span></code>
+
+View Code 
+
+Default
+
+Default 
+
+<!--[--><!--[--><!--[--><!--[--><!--[--><button data-slot="copy-button" data-variant="ghost" data-size="icon" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50 bg-code absolute top-3 right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100" data-state="closed" data-grace-area-trigger><!--[--><span class="sr-only">Copy</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"></path><path d="M4.012 16.737a
+
+[… truncated 69014 chars …]

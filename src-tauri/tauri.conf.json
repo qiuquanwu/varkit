@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "有道翻译",
+  "productName": "变量名神器",
   "version": "0.1.0",
   "identifier": "cn.isfive.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "有道翻译",
+        "title": "变量名神器",
         "width": 620,
         "height": 520
       }
