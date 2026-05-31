@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "变量名神器",
+  "productName": "VarKit",
   "version": "0.1.0",
   "identifier": "cn.isfive.app",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "变量名神器",
+        "title": "VarKit",
         "width": 620,
         "height": 520
       }

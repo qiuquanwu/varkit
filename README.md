@@ -1,4 +1,4 @@
-# 🔤 变量名神器
+# 🔤 VarKit
 
 > 输入中文词汇，一键翻译并生成多种编程命名格式。
 
@@ -91,8 +91,8 @@ pnpm tauri build
 
 | 平台 | 安装包 |
 |---|---|
-| Windows | `src-tauri\target\release\bundle\nsis\变量名神器_0.1.0_x64-setup.exe` |
-| macOS | `src-tauri/target/release/bundle/dmg/变量名神器_0.1.0_x64.dmg` |
+| Windows | `src-tauri\target\release\bundle\nsis\VarKit_0.1.0_x64-setup.exe` |
+| macOS | `src-tauri/target/release/bundle/dmg/VarKit_0.1.0_x64.dmg` |
 
 > 打包前请修改 `src-tauri/tauri.conf.json` 中的 `version` 字段。
 
