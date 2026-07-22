@@ -50,6 +50,11 @@ const ALL_FORMATS: FormatDef[] = [
     label: "数组 ['array']",
     generate: (w) => `[${w.map((x) => `'${x.toLowerCase()}'`).join(", ")}]`,
   },
+  {
+    id: "url",
+    label: "URL 路径 url/path",
+    generate: (w) => w.map((x) => x.toLowerCase()).join("/"),
+  },
 ];
 
 export interface FormatItem {

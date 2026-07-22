@@ -20,6 +20,7 @@ const colors: Record<string, string> = {
   train:    "border-l-violet-400",
   dot:      "border-l-cyan-400",
   array:    "border-l-pink-400",
+  url:      "border-l-sky-400",
 };
 
 const bgColors: Record<string, string> = {
@@ -31,6 +32,7 @@ const bgColors: Record<string, string> = {
   train:    "hover:bg-violet-50/50 dark:hover:bg-violet-950/20",
   dot:      "hover:bg-cyan-50/50 dark:hover:bg-cyan-950/20",
   array:    "hover:bg-pink-50/50 dark:hover:bg-pink-950/20",
+  url:      "hover:bg-sky-50/50 dark:hover:bg-sky-950/20",
 };
 
 const accentClass = computed(() => colors[props.formatId] || "border-l-muted-foreground/30");
