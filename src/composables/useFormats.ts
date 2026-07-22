@@ -53,7 +53,7 @@ const ALL_FORMATS: FormatDef[] = [
   {
     id: "url",
     label: "URL 路径 url/path",
-    generate: (w) => w.map((x) => x.toLowerCase()).join("/"),
+    generate: (w) => "/" + w.map((x) => x.toLowerCase()).join("/"),
   },
 ];
 
